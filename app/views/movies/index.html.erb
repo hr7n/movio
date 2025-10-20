@@ -1,0 +1,26 @@
+<div class="max-w-7xl mx-auto" data-controller="autocomplete scroll-preserver form-submit">
+  <h1 class="text-3xl font-bold text-slate-100 mb-8 text-center">What are you looking for?</h1>
+  <div class="relative mb-4 mx-auto">
+    <%= form_with url: movie_search_path, method: :get, class: "flex gap-2" do |form| %>
+      <%= hidden_field_tag :language, params.fetch(:language, 'en-US') %>
+      <%= hidden_field_tag :available_on_streaming, params[:available_on_streaming] if params[:available_on_streaming].present? %>
+      <%= hidden_field_tag :year_from, params[:year_from] if params[:year_from].present? %>
+      <%= hidden_field_tag :year_to, params[:year_to] if params[:year_to].present? %>
+
+      <%= form.text_field :query,
+          placeholder: "Search for a movie or person...",
+          value: params[:query],
+          class: "bg-slate-700 flex-grow rounded-sm border border-emerald-800",
+          data: {
+            autocomplete_target: "input",
+            action: "input->autocomplete#search blur->autocomplete#hide"
+          }
+      %>
+      <%= form.submit "Search", class: "bg-emerald-600 text-white font-semibold rounded-md px-4 py-2 hover:bg-emerald-700 cursor-pointer" %>
+    <% end %>
+    <turbo-frame id="autocomplete_results" class="absolute hidden w-full z-10 top-full mt-2 bg-slate-800 border border-emerald-300 rounded-md shadow-lg focus:bg-slate-700" data-autocomplete-target="results"></turbo-frame>
+  </div>
+
+
+  <%= render "homepage_content", genres: @genres, movies: @movies, title: @title, pagy: @pagy %>
+</div>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  tmdb_id: 1
+  title: MyString
+  poster_path: MyString
+  overview: MyText
+  release_date: 2025-10-27
+
+two:
+  tmdb_id: 1
+  title: MyString
+  poster_path: MyString
+  overview: MyText
+  release_date: 2025-10-27
