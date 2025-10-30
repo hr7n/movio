@@ -1,0 +1,14 @@
+<%# app/views/watchlists/destroy.turbo_stream.erb (CORRECTED) %>
+
+<%# This command finds the movie card on the /watchlists page by its unique ID and removes it. %>
+<%= turbo_stream.remove @movie %>
+
+<%# This command updates the button on the /movies/:id (details) page. %>
+<%# It is harmless on other pages and ensures the button updates everywhere. %>
+<%= turbo_stream.replace "watchlist-button-#{@movie.tmdb_id}" do %>
+  <%= render 'watchlists/watchlist_button', movie: @movie %>
+<% end %>
+
+<%= turbo_stream.replace "watchlist-icon-#{@movie.tmdb_id}" do %>
+  <%= render "watchlists/watchlist_icon", movie: @movie.attributes.merge("id" => @movie.tmdb_id) %>
+<% end %>

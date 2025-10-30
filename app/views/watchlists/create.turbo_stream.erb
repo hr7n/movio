@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "watchlist-button-#{@movie.tmdb_id}" do %>
+  <%= render 'watchlists/watchlist_button', movie: @movie %>
+<% end %>
+
+<%= turbo_stream.replace "watchlist-icon-#{@movie.tmdb_id}" do %>
+  <%= render "watchlist/watchlist_icon", movie: @movie.attributes.merge("id" => @movie.tmdb_id) %>
+<% end %>

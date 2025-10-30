@@ -1,0 +1,23 @@
+<%# app/views/watchlists/_watchlist_button.html.erb (DEFINITIVE, SIMPLE VERSION) %>
+
+<%# This outer div is the key. Turbo will target it for replacement. %>
+<div id="watchlist-button-<%= movie.tmdb_id %>">
+  <% if user_signed_in? %>
+    <%# Use the reliable helper method on the User model %>
+    <% watchlist_entry = current_user.find_watchlist_entry_for(movie) %>
+
+    <% if watchlist_entry %>
+      <%# --- THE FIX: A simple, text-based button_to that is guaranteed to work --- %>
+      <%= button_to "Remove from Watchlist", watchlist_path(watchlist_entry), method: :delete, class: "bg-red-600 text-white font-semibold rounded-md px-4 py-2 hover:bg-red-700" %>
+    <% else %>
+      <%# The "Add" form works perfectly as is. %>
+      <%= form_with url: watchlists_path, method: :post do |form| %>
+        <%= form.hidden_field "movie[tmdb_id]", value: movie.tmdb_id %>
+        <%= form.hidden_field "movie[title]", value: movie.title %>
+        <%= form.hidden_field "movie[poster_path]", value: movie.poster_path %>
+        <%= form.hidden_field "movie[release_date]", value: movie.release_date %>
+        <%= form.submit "Add to Watchlist", class: "bg-sky-600 text-white font-semibold rounded-md px-4 py-2 hover:bg-sky-700 cursor-pointer" %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
