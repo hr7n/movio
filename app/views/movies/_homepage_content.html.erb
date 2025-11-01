@@ -1,0 +1,54 @@
+<%= turbo_frame_tag "homepage_content", data: { controller: "scroll-preserver" } do %>
+
+  <div class="my-8">
+    <h3 class="text-xl font-semibold text-slate-100 my-3">Browse by genre</h3>
+    <div class="flex items-center gap-2 pb-3 -mb-3 overflow-x-auto" data-scroll-preserver-target="carousel">
+      <% is_all_popular_active = params[:genre_id].blank? %>
+      <%= link_to "All Popular", root_path, class: "flex-shrink-0 mx-auto px-4 py-2 text-sm font-semibold rounded-sm #{is_all_popular_active ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-300 hover:bg-slate-600 hover:text-white'}", data: { turbo_frame: "homepage_content" } %>
+      <% genres.each do |genre| %>
+        <% is_active = params[:genre_id].to_s == genre["id"].to_s %>
+        <%= link_to genre["name"], root_path(genre_id: genre["id"]), class: "flex-shrink-0 px-4 py-2 text-sm font-semibold rounded-sm #{is_active ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-300 hover:bg-slate-600 hover:text-white'}", data: { turbo_frame: "homepage_content" } %>
+      <% end %>
+    </div>
+  </div>
+  <%= turbo_frame_tag "movies_grid" do %>
+    <% if movies.any? %>
+      <h2 class="text-2xl font-semibold text-slate-100 mb-4"><%= title %></h2>
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <% movies.each do |movie| %>
+          <div class="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 group hover:border-emerald-500">
+
+            <div id="watchlist-icon-<%= movie["id"] %>">
+              <%= render "watchlists/watchlist_icon", movie: movie %>
+            </div>
+
+                <%# movie poster link %>
+                <%= link_to movie_path(movie["id"]), data: { turbo_frame: "_top" } do %>
+                  <% if movie["poster_path"].present? %>
+                    <img class="w-full h-auto object-cover aspect-2/3" src="https://image.tmdb.org/t/p/w500<%= movie['poster_path'] %>" alt="Poster for <%= movie['title'] %>">
+                      <% else %>
+                    <div class="w-full bg-slate-700 flex items-center justify-center text-slate-400 aspect-2/3">
+                      <span>No Poster</span>
+                    </div>
+                    <% end %>
+                    <% end %>
+                <%# movie title %>
+                <div class="p-3 text-center">
+                  <h3 class="font-bold text-base text-slate-200 truncate" title="<%= movie["title"] %>">
+                    <%= movie["title"] %>
+                  </h3>
+                </div>
+            </div>
+            <% end %>
+        </div>
+        <% if title.start_with?("Search Results") %>
+          <div class="mt-8 flex justify-center">
+            <% @pagy.vars[:params] = { language: params.fetch(:language, 'en-US'), query: params[:query] } %>
+            <%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+          </div>
+          <% end %>
+          <% elsif params[:query].present? %>
+            <p class="text-center text-slate-400 bg-slate-800 p-8 rounded-lg border border-slate-700">No Movies found for "<%= params[:query] %>".</p>
+          <% end %>
+      <% end %>
+<% end %>
