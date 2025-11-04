@@ -1,0 +1,11 @@
+<%= turbo_frame_tag "autocomplete_results" do %>
+  <% if movies.any? %>
+    <ul>
+      <% movies.first(7).each do |movie| %>
+        <li class="p-2 hover:bg-sky-100 cursor-pointer border-b border-slate-200 last:border-b-0">
+          <%= link_to movie["title"], movie_path(movie['id']),data: { turbo_frame: "_top" }, class: "block" %>
+        </li>
+        <% end %>
+    </ul>
+  <% end %>
+<% end %>

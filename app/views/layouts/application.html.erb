@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "mov.io" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Movie Searcher">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-900 text-slate-200">
+    <header class="sticky top-0 z-10 shadow-lg bg-slate-800">
+      <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div>
+          <%= link_to 'mov.io', root_path, class: "text-xl font-bold text-emerald-500" %>
+        </div>
+
+        <div class="flex items-center gap-4" data-controller="region-selector">
+          <% unless controller_name == "watchlists" %>
+            <select data-region-selector-target="select" data-action="change->region-selector#change" class="text-sm text-slate-300 rounded-md border-emerald-300 focus:border-slate-500 focus:ring-slate-500">
+              <option value="en-US" <%= 'selected' if params[:language] == 'en-US' || params[:language].blank? %>>English</option>
+              <option value="es-ES" <%= 'selected' if params[:language] == 'es-ES' %>>Español</option>
+              <option value="ja-JP" <%= 'selected' if params[:language] == 'ja-JP' %>>日本語</option>
+              <option value="fr-FR" <%= 'selected' if params[:language] == 'fr-FR' %>>Français</option>
+            </select>
+            <% end %>
+          <div class="flex items-center gap-4 text-sm font-medium">
+            <% if user_signed_in? %>
+              <span class="text-sm text-slate-300">Welcome, <%= current_user.email %></span>
+              <% if user_signed_in? %>
+                <%= link_to "My Watchlist", watchlists_path, class: "text-sm text-slate-300 hover:text-emerald-400" %>
+              <% else %>
+              <% end %>
+              <%= link_to 'Edit Profile', edit_user_registration_path, class: "text-slate-300 hover:text-emerald-400" %>
+              <%= link_to 'Logout', destroy_user_session_path, data: { turbo_method: :delete }, class: "bg-red-500 text-white px-3 py-1 rounded-md hover:bg-red-600" %>
+            <% else %>
+              <%= link_to 'Login', new_user_session_path, class: "text-slate-300 hover:text-emerald-400" %>
+              <%= link_to 'Sign Up', new_user_registration_path, class: "bg-emerald-600 text-white px-3 py-1 rounded-md hover:bg-emerald-700" %>
+            <% end %>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <% if notice %>
+      <p class="bg-green-100 text-emerald-700 p-3 rounded-md text-center"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="bg-red-100 text-red-700 p-3 rounded-md text-center"><%= alert %></p>
+    <% end %>
+
+    <main class="container mx-auto mt-8 px-4">
+      <%= yield %>
+    </main>
+  </body>
+</html>

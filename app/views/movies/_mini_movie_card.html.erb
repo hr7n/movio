@@ -1,0 +1,18 @@
+<div class="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 group hover:border-emerald-500">
+
+  <%= link_to movie_path(movie["id"]), class:"block aspect-2/3", data: { turbo_frame: "_top" } do %>
+    <% if movie["poster_path"].present? %>
+      <img class="w-full h-full object-cover" src="https://image.tmdb.org/t/p/w500<%= movie["poster_path"] %>" alt="Poster for <%= movie["title"] %>">
+    <% else %>
+        <div class="w-full bg-slate-700 flex items-center justify-center text-slate-400 aspect-2/3">
+            <span>No Poster</span>
+        </div>
+    <% end %>
+  <% end %>
+
+  <div class="p-2 text-center">
+    <h3 class="font-semibold text-xs text-slate-200 truncate" title="<%= movie["title"] %>">
+        <%= movie["title"] %>
+    </h3>
+  </div>
+</div>
