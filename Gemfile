@@ -68,7 +68,7 @@ end
 
 gem "pagy", "~> 9.4"
 
-gem "tailwindcss-rails", "~> 4.3"
+gem "tailwindcss-rails", "~> 4.4"
 
 gem "foreman", "~> 0.90.0"
 
