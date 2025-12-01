@@ -66,7 +66,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "pagy", "~> 9.4"
+gem "pagy", "~> 43.0"
 
 gem "tailwindcss-rails", "~> 4.3"
 
